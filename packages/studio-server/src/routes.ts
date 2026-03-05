@@ -490,6 +490,7 @@ export const handleRoutes = ({
 	const url = new URL(request.url as string, 'http://localhost');
 
 	if (url.pathname === '/api/file-source') {
+		validateSameOrigin(request);
 		return handleFileSource({
 			remotionRoot,
 			search: url.search,
@@ -499,6 +500,7 @@ export const handleRoutes = ({
 	}
 
 	if (url.pathname === '/api/open-in-editor') {
+		validateSameOrigin(request);
 		return handleOpenInEditor(remotionRoot, request, response, logLevel);
 	}
 

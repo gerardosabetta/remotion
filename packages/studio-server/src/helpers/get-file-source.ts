@@ -20,5 +20,5 @@ export const getFileSource = (
 		);
 	}
 
-	return fs.promises.readFile(p, 'utf-8');
+	return fs.promises.readFile(resolved, 'utf-8');
 };
